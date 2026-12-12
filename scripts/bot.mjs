@@ -84,7 +84,7 @@ export function createBot(page, { log = () => {} } = {}) {
     async advanceDialogue(choice = 0) {
       for (let i = 0; i < 80; i++) {
         const u = await ui();
-        if (!u.modal) return;
+        if (!u.modal || u.modal === 'shop') return;
         if (u.type === 'menu') {
           for (let k = 0; k < choice; k++) await tap('ArrowDown');
           await tap('Space');
