@@ -188,7 +188,7 @@ async function full(url) {
       }
       const slimesLeft = w.enemies.some((e) => e.type === 'slime');
       if ((q.slimes === 'active' && st.kills.slime < 5) || slimesLeft && st.level < 3) { await bot.fight(['slime']); note(`slimes cleared (xp ${(await bot.state()).xp})`); continue; }
-      if (w.enemies.length && st.level < 5 && (st.xp < 140)) {
+      if (w.enemies.length && st.level < 5) {
         const r = await bot.fight(); note(`cleared woods enemies: ${r} (lv ${(await bot.state()).level})`);
         continue;
       }
@@ -226,7 +226,7 @@ async function full(url) {
   check('reached the ending after defeating the Warlock', fin.ended === true && fin.bossDefeated === true, `level ${fin.level}, gold ${fin.gold}, ${Math.round((Date.now() - t0) / 1000)}s`);
   check('reached level 5', fin.level === 5, `level ${fin.level} xp ${fin.xp}`);
   check('all three quests complete', fin.quests.slimes === 'done' && fin.quests.hammer === 'done' && fin.quests.warlock === 'done', JSON.stringify(fin.quests));
-  for (let i = 0; i < 6; i++) { await bot.tap('Space'); await sleep(250); }
+  for (let i = 0; i < 40 && !(await page.evaluate(() => window.__hollowmere.scenes().includes('Credits'))); i++) { await bot.tap('Space'); await sleep(400); }
   await waitScene(page, 'Credits', 5000);
   await sleep(500);
   await shot(page, 'full-credits');

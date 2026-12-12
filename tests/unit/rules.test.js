@@ -45,20 +45,20 @@ describe('hearts and damage', () => {
 describe('experience to level 5', () => {
   it('reaches each level at its threshold and stops at 5', () => {
     expect(levelForXp(0)).toBe(1);
-    expect(levelForXp(19)).toBe(1);
-    expect(levelForXp(20)).toBe(2);
-    expect(levelForXp(49)).toBe(2);
-    expect(levelForXp(50)).toBe(3);
-    expect(levelForXp(90)).toBe(4);
-    expect(levelForXp(139)).toBe(4);
-    expect(levelForXp(140)).toBe(5);
+    expect(levelForXp(24)).toBe(1);
+    expect(levelForXp(25)).toBe(2);
+    expect(levelForXp(64)).toBe(2);
+    expect(levelForXp(65)).toBe(3);
+    expect(levelForXp(120)).toBe(4);
+    expect(levelForXp(199)).toBe(4);
+    expect(levelForXp(200)).toBe(5);
     expect(levelForXp(100000)).toBe(MAX_LEVEL);
   });
 
   it('levelling up grants hearts and restores full health', () => {
     const s = createState();
     takeDamage(s, 3);
-    expect(gainXp(s, 20)).toBe(1);
+    expect(gainXp(s, 25)).toBe(1);
     expect(s.level).toBe(2);
     expect(s.hp).toBe(maxHp(2));
     expect(maxHp(2)).toBe(8);
@@ -67,7 +67,7 @@ describe('experience to level 5', () => {
 
   it('one big reward can skip levels and reports how many', () => {
     const s = createState();
-    expect(gainXp(s, 140)).toBe(4);
+    expect(gainXp(s, 200)).toBe(4);
     expect(s.level).toBe(5);
   });
 

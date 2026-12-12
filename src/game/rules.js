@@ -3,7 +3,7 @@
 
 export const MAX_LEVEL = 5;
 // Total experience needed to reach level n+1 (index n). Level 1 starts at 0.
-export const XP_FOR_LEVEL = [0, 0, 20, 50, 90, 140];
+export const XP_FOR_LEVEL = [0, 0, 25, 65, 120, 200];
 export const POTION_HEAL = 6;
 export const POTION_PRICE = 10;
 export const SHIELD_PRICE = 40;
@@ -11,10 +11,10 @@ export const GOLD_LOSS_FRACTION = 0.25;
 export const SWORD_UPGRADE_BONUS = 2;
 
 export const ENEMIES = {
-  slime: { hp: 3, touch: 1, xp: 5, gold: [1, 3], speed: 22 },
-  bat: { hp: 2, touch: 1, xp: 6, gold: [1, 4], speed: 48 },
-  spider: { hp: 6, touch: 2, xp: 10, gold: [2, 6], speed: 34 },
-  warlock: { hp: 30, touch: 2, xp: 60, gold: [50, 50], speed: 28 },
+  slime: { hp: 4, touch: 1, xp: 5, gold: [1, 3], speed: 22 },
+  bat: { hp: 3, touch: 1, xp: 6, gold: [1, 4], speed: 48 },
+  spider: { hp: 8, touch: 2, xp: 10, gold: [2, 6], speed: 34 },
+  warlock: { hp: 50, touch: 2, xp: 60, gold: [50, 50], speed: 28 },
 };
 
 export const QUESTS = {
