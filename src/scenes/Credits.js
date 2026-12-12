@@ -28,7 +28,7 @@ export class Credits extends Phaser.Scene {
     }
     this.contentHeight = y;
     this.offset = 0;
-    this.add.rectangle(0, 164, 320, 16, 0x14101f, 0.95).setOrigin(0);
+    this.add.rectangle(0, 164, 320, 16, 0x14101f).setOrigin(0);
     addText(this, 160, 170, this.from === 'Ending' ? 'Space or E: back to title' : 'Space, E or Esc: back', { fontSize: '8px', color: '#b9ad90' }).setOrigin(0.5);
     this.input.on('pointerdown', () => this.leave());
     audio.music('title');
