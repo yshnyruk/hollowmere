@@ -57,8 +57,8 @@ export function createBot(page, { log = () => {} } = {}) {
     const dx = tx - w.player.x, dy = ty - (w.player.y + 2.5);
     // Settle the off-axis first so the 10 px hero stays inside 1-tile corridors.
     // Small errors on an axis are always corrected, so the hero never brushes a tree corner.
-    if (Math.abs(dx) > 1.5 && (Math.abs(dx) <= 6 || Math.abs(dx) >= Math.abs(dy))) want.add(dx < 0 ? 'ArrowLeft' : 'ArrowRight');
-    if (Math.abs(dy) > 1.5 && (Math.abs(dy) <= 6 || Math.abs(dy) > Math.abs(dx))) want.add(dy < 0 ? 'ArrowUp' : 'ArrowDown');
+    if (Math.abs(dx) > 1.5 && (Math.abs(dx) <= 12 || Math.abs(dx) >= Math.abs(dy))) want.add(dx < 0 ? 'ArrowLeft' : 'ArrowRight');
+    if (Math.abs(dy) > 1.5 && (Math.abs(dy) <= 12 || Math.abs(dy) > Math.abs(dx))) want.add(dy < 0 ? 'ArrowUp' : 'ArrowDown');
     await setKeys(want);
     return false;
   };
