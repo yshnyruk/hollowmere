@@ -36,8 +36,9 @@ async function quick(url) {
   await shot(page, 'title');
 
   // Credits screen names Kenney and the music author with licences
-  // Input edges last one frame, so two presses landing in one frame count once.
-  for (const key of ['ArrowDown', 'ArrowDown', 'Space']) { await page.keyboard.press(key); await sleep(150); }
+  // Continue is disabled with no save and the menu skips it, so one ArrowDown reaches Credits.
+  // Input edges last one frame, so keys pressed back to back can land in one frame.
+  for (const key of ['ArrowDown', 'Space']) { await page.keyboard.press(key); await sleep(150); }
   await waitScene(page, 'Credits');
   await sleep(400);
   const credits = await page.evaluate(() => window.__hollowmere.game.scene.getScene('Credits').children.list.flatMap((c) => c.list ?? [c]).map((t) => t.text).filter(Boolean).join('\n'));
