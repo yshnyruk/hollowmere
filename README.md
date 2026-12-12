@@ -3,6 +3,8 @@
 A short top-down pixel-art medieval RPG that runs in a browser, about 15 to 20 minutes from title screen to ending.
 Walk the village of Hollowmere, clear Whisperwood of slimes, bats and spiders, return Hob's lost hammer, and face the Warlock of Ashen Keep.
 
+**Play online:** https://yshnyruk.github.io/hollowmere/
+
 ## Play
 
 Build it and open the `dist` folder from any static file host (or `npm run preview`). It needs no server-side code and every path is relative, so it also works from a sub-path.
