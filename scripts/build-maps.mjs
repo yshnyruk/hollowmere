@@ -169,9 +169,9 @@ function room(id, w, h, openings) {
 function keep1() {
   const m = room('keep1', 24, 16, [[11, 0], [12, 0], [11, 1], [12, 1], [11, 15], [12, 15]]);
   for (const [x, y] of [[6, 5], [6, 10], [17, 5], [17, 10]]) { m.setD(x, y, d(65)); m.setD(x, y + 1, d(65)); }
-  m.obj('spawn', 'south', 12, 14);
+  m.obj('spawn', 'south', 12, 13);
   m.obj('spawn', 'north', 12, 3);
-  m.obj('spawn', 'start', 12, 14);
+  m.obj('spawn', 'start', 12, 13);
   m.obj('portal', 'to-woods', 11, 15, { to: 'woods', spawn: 'keep' }, 2, 1);
   m.obj('portal', 'to-keep2', 11, 0, { to: 'keep2', spawn: 'south' }, 2, 1);
   for (const [type, x, y] of [['slime', 5, 7], ['slime', 18, 7], ['slime', 11, 8], ['bat', 4, 12], ['bat', 19, 12], ['bat', 12, 5], ['spider', 20, 4]]) m.obj('enemy', type, x, y);
@@ -182,9 +182,9 @@ function keep2() {
   const m = room('keep2', 26, 16, [[12, 0], [13, 0], [12, 1], [13, 1], [12, 15], [13, 15]]);
   for (const [x, y] of [[6, 6], [6, 10], [19, 6], [19, 10]]) { m.setD(x, y, d(65)); }
   m.setD(22, 3, d(54)); // stone slab by the key chest, decorative
-  m.obj('spawn', 'south', 12, 14);
+  m.obj('spawn', 'south', 12, 13);
   m.obj('spawn', 'north', 12, 3);
-  m.obj('spawn', 'start', 12, 14);
+  m.obj('spawn', 'start', 12, 13);
   m.obj('portal', 'to-keep1', 12, 15, { to: 'keep1', spawn: 'north' }, 2, 1);
   m.obj('lock', 'inner-door', 12, 0, { to: 'keep3', spawn: 'south' }, 2, 1);
   m.obj('pickup', 'key', 22, 4, { kind: 'key' });
@@ -196,8 +196,8 @@ function keep3() {
   const m = room('keep3', 24, 18, [[11, 17], [12, 17]]);
   for (const [x, y] of [[5, 6], [5, 11], [18, 6], [18, 11]]) m.setD(x, y, d(65));
   for (const x of [5, 18]) m.setD(x, 2, d(129));
-  m.obj('spawn', 'south', 12, 16);
-  m.obj('spawn', 'start', 12, 16);
+  m.obj('spawn', 'south', 12, 15);
+  m.obj('spawn', 'start', 12, 15);
   m.obj('portal', 'to-keep2', 11, 17, { to: 'keep2', spawn: 'north' }, 2, 1);
   m.obj('enemy', 'warlock', 12, 6);
   return m;

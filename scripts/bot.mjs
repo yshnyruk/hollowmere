@@ -53,10 +53,12 @@ export function createBot(page, { log = () => {} } = {}) {
       if (path.length === 2) { tx = px; ty = py; }
     }
     const want = new Set();
-    const dx = tx - w.player.x, dy = ty - w.player.y;
+    // The hero collision box sits 2.5 px below the sprite centre.
+    const dx = tx - w.player.x, dy = ty - (w.player.y + 2.5);
     // Settle the off-axis first so the 10 px hero stays inside 1-tile corridors.
-    if (Math.abs(dx) > 2.5 && (Math.abs(dy) <= 6 || Math.abs(dx) >= Math.abs(dy))) want.add(dx < 0 ? 'ArrowLeft' : 'ArrowRight');
-    if (Math.abs(dy) > 2.5 && (Math.abs(dx) <= 6 || Math.abs(dy) > Math.abs(dx))) want.add(dy < 0 ? 'ArrowUp' : 'ArrowDown');
+    // Small errors on an axis are always corrected, so the hero never brushes a tree corner.
+    if (Math.abs(dx) > 1.5 && (Math.abs(dx) <= 6 || Math.abs(dx) >= Math.abs(dy))) want.add(dx < 0 ? 'ArrowLeft' : 'ArrowRight');
+    if (Math.abs(dy) > 1.5 && (Math.abs(dy) <= 6 || Math.abs(dy) > Math.abs(dx))) want.add(dy < 0 ? 'ArrowUp' : 'ArrowDown');
     await setKeys(want);
     return false;
   };

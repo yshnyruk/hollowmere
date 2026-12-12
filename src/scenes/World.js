@@ -92,10 +92,10 @@ export class World extends Phaser.Scene {
     cam.setRoundPixels(true);
     cam.fadeIn(250);
     audio.music(MUSIC_BY_MAP[this.mapId]);
+    if (this.enemies.some((e) => e.type === 'warlock')) this.time.delayedCall(300, () => session.ui?.bossBar('Warlock Vexmoor', 1));
     if (!this.scene.isActive('UI')) this.scene.launch('UI');
     this.events.on('shutdown', () => { if (session.world === this) session.world = null; });
-    if (this.mapId === 'village' && !this.startData.resume && !st.quests.slimes && !st.seenIntro) {
-      st.seenIntro = true;
+    if (this.mapId === 'village' && this.startData.spawn === 'start' && !this.startData.resume && !st.quests.slimes) {
       this.time.delayedCall(400, () => session.ui?.toast('Find Elder Maren: walk up and press E to talk'));
     }
   }
