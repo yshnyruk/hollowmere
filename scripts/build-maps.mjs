@@ -174,7 +174,7 @@ function keep1() {
   m.obj('spawn', 'start', 12, 13);
   m.obj('portal', 'to-woods', 11, 15, { to: 'woods', spawn: 'keep' }, 2, 1);
   m.obj('portal', 'to-keep2', 11, 0, { to: 'keep2', spawn: 'south' }, 2, 1);
-  for (const [type, x, y] of [['slime', 5, 7], ['slime', 18, 7], ['slime', 11, 8], ['bat', 4, 12], ['bat', 19, 12], ['bat', 12, 5], ['spider', 20, 4]]) m.obj('enemy', type, x, y);
+  for (const [type, x, y] of [['ghost', 5, 7], ['ghost', 18, 7], ['rat', 11, 8], ['rat', 4, 12], ['rat', 19, 12], ['ghost', 12, 5], ['spider', 20, 4]]) m.obj('enemy', type, x, y);
   return m;
 }
 
@@ -188,7 +188,7 @@ function keep2() {
   m.obj('portal', 'to-keep1', 12, 15, { to: 'keep1', spawn: 'north' }, 2, 1);
   m.obj('lock', 'inner-door', 12, 0, { to: 'keep3', spawn: 'south' }, 2, 1);
   m.obj('pickup', 'key', 22, 4, { kind: 'key' });
-  for (const [type, x, y] of [['spider', 21, 6], ['spider', 23, 3], ['bat', 20, 9], ['bat', 5, 5], ['bat', 9, 12], ['slime', 4, 10], ['slime', 15, 9], ['spider', 7, 4]]) m.obj('enemy', type, x, y);
+  for (const [type, x, y] of [['spider', 21, 6], ['spider', 23, 3], ['rat', 20, 9], ['rat', 5, 5], ['ghost', 9, 12], ['ghost', 4, 10], ['ghost', 15, 9], ['spider', 7, 4]]) m.obj('enemy', type, x, y);
   return m;
 }
 

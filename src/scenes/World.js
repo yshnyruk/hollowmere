@@ -13,7 +13,7 @@ import { addText } from '../ui-kit.js';
 const SPEED = 72;
 const ATTACK_COOLDOWN = 340;
 const INVULN_MS = 800;
-const ENEMY_FRAMES = { slime: 108, bat: 120, spider: 122, warlock: 84 };
+const ENEMY_FRAMES = { slime: 108, bat: 120, spider: 122, rat: 123, ghost: 121, warlock: 84 };
 const MUSIC_BY_MAP = { village: 'village', woods: 'woods', keep1: 'keep', keep2: 'keep', keep3: 'keep' };
 const FACING = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
@@ -92,7 +92,9 @@ export class World extends Phaser.Scene {
     cam.setRoundPixels(true);
     cam.fadeIn(250);
     audio.music(MUSIC_BY_MAP[this.mapId]);
-    if (this.enemies.some((e) => e.type === 'warlock')) this.time.delayedCall(300, () => session.ui?.bossBar('Warlock Vexmoor', 1));
+    // The UI scene outlives World restarts, so the boss bar is set (or cleared) on every entry.
+    const boss = this.enemies.some((e) => e.type === 'warlock');
+    this.time.delayedCall(300, () => session.ui?.bossBar(boss ? 'Warlock Vexmoor' : null, 1));
     if (!this.scene.isActive('UI')) this.scene.launch('UI');
     this.events.on('shutdown', () => { if (session.world === this) session.world = null; });
     if (this.mapId === 'village' && this.startData.spawn === 'start' && !this.startData.resume && !st.quests.slimes) {
@@ -351,7 +353,14 @@ export class World extends Phaser.Scene {
 
   update(time) {
     const frozen = session.modal || this.transitioning || this.dead;
-    if (frozen) { if (!this.dead) this.player.setVelocity(0, 0); this.animate(time, false); return; }
+    // Arcade physics keeps stepping on its own, so menus and cutscenes pause it.
+    if (frozen) {
+      if (!this.physics.world.isPaused) this.physics.world.pause();
+      if (!this.dead) this.player.setVelocity(0, 0);
+      this.animate(time, false);
+      return;
+    }
+    if (this.physics.world.isPaused) this.physics.world.resume();
 
     if (controls.consume('pause')) { session.ui.pause(); return; }
     if (controls.consume('potion')) {

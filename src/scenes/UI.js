@@ -203,6 +203,8 @@ export class UI extends Phaser.Scene {
   }
 
   openLog() {
+    this.toastText.setVisible(false);
+    this.toastUntil = 0;
     this.openModal('log');
     const l = this.layer;
     l.add(panel(this, 16, 14, 288, 152));

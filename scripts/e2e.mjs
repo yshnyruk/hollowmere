@@ -31,6 +31,8 @@ async function quick(url) {
   const items = await page.evaluate(() => window.__hollowmere.game.scene.getScene('Title').items.map((i) => [i.label, !!i.disabled]));
   check('title offers New game, Continue, Credits', JSON.stringify(items.map((i) => i[0])) === '["New game","Continue","Credits"]');
   check('Continue is disabled with no save', items[1][1] === true);
+  const box = await page.locator('#game canvas').boundingBox();
+  check('on a desktop the game fills the window height, centred', box.height > 650 && Math.abs(box.x + box.width / 2 - 640) < 2, JSON.stringify(box));
   await shot(page, 'title');
 
   // Credits screen names Kenney and the music author with licences
@@ -89,11 +91,16 @@ async function quick(url) {
   await browser.close();
 }
 
-async function touch(url) {
-  const { browser, page, errors } = await launch({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+async function touch(url, viewport, label) {
+  const { browser, page, errors } = await launch({ viewport, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   await openTitle(page, url);
-  check('touch buttons are visible on a phone', await page.isVisible('#touch'));
-  await shot(page, 'touch-title');
+  check(`touch buttons are visible on a phone (${label})`, await page.isVisible('#touch'));
+  const off = await page.evaluate(() => [...document.querySelectorAll('#touch button')].filter((b) => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight; }).map((b) => b.getAttribute('aria-label')));
+  check(`every touch button is inside the screen (${label})`, off.length === 0, off.join(', '));
+  await shot(page, `touch-${label}-title`);
+  const canvas = await page.locator('#game canvas').boundingBox();
+  const dpad = await page.locator('#dpad').boundingBox();
+  check(`game and d-pad do not overlap (${label})`, label === 'portrait' ? canvas.y + canvas.height <= dpad.y + 1 : canvas.x + canvas.width <= dpad.x || dpad.x + dpad.width <= canvas.x + 1);
   // Tap New game on the canvas
   const box = await page.locator('#game canvas').boundingBox();
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * (120 / 180));
@@ -105,12 +112,12 @@ async function touch(url) {
   await sleep(500);
   await page.dispatchEvent('[data-hold=right]', 'pointerup', { pointerId: 1, pointerType: 'touch' });
   const after = (await bot.world()).player;
-  check('d-pad right moves the hero', after.x > before.x + 15, `${before.x} -> ${after.x}`);
+  check(`d-pad right moves the hero (${label})`, after.x > before.x + 15, `${before.x} -> ${after.x}`);
   const w0 = await bot.world();
   await page.dispatchEvent('[data-press=attack]', 'pointerdown', { pointerId: 2, pointerType: 'touch' });
   await sleep(200);
   const w1 = await bot.world();
-  check('Hit button swings the sword', w1.lastAttack > w0.lastAttack);
+  check(`Hit button swings the sword (${label})`, w1.lastAttack > w0.lastAttack);
   // Stand beside Maren, then talk and accept using only the buttons
   const maren = w1.npcs.find((n) => n.id === 'maren');
   await page.evaluate(([x, y]) => { const w = window.__hollowmere.game.scene.getScene('World'); w.player.setPosition(x, y); }, [maren.x, maren.y + 14]);
@@ -121,8 +128,8 @@ async function touch(url) {
     await page.dispatchEvent('[data-press=talk]', 'pointerdown', { pointerId: 3, pointerType: 'touch' });
   }
   await sleep(600);
-  check('touch buttons talk to Maren and accept the quest', (await bot.state()).quests.slimes === 'active');
-  await shot(page, 'touch-village');
+  check(`touch buttons talk to Maren and accept the quest (${label})`, (await bot.state()).quests.slimes === 'active');
+  await shot(page, `touch-${label}-village`);
   check('no page errors', errors.length === 0, errors.join(' | '));
   await browser.close();
 }
@@ -254,7 +261,10 @@ async function fightToward(bot, x, y) {
 const { server, url } = await serve();
 try {
   if (args.has('--full')) await full(url);
-  else if (args.has('--touch')) await touch(url);
+  else if (args.has('--touch')) {
+    await touch(url, { width: 844, height: 390 }, 'landscape');
+    await touch(url, { width: 390, height: 844 }, 'portrait');
+  }
   else await quick(url);
 } catch (e) {
   console.log('FAIL run aborted - ' + (e.stack || e));

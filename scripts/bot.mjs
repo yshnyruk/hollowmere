@@ -3,7 +3,7 @@
 // events, so it exercises the same input path as a person.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function createBot(page, { log = () => {} } = {}) {
+export function createBot(page) {
   const down = new Set();
   const setKeys = async (want) => {
     for (const k of [...down]) if (!want.has(k)) { await page.keyboard.up(k); down.delete(k); }
@@ -181,6 +181,5 @@ export function createBot(page, { log = () => {} } = {}) {
       await setKeys(new Set());
     },
   };
-  void log;
   return bot;
 }

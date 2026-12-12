@@ -53,6 +53,5 @@ export class Boot extends Phaser.Scene {
     bitmap('heart-half', heart.map((r) => [...r].map((c, i) => (c === 'R' && i > 3 ? 'E' : c)).join('')), { X: '#2b1a24', R: '#e0373e', E: '#5a3a46' });
     bitmap('heart-empty', heart, { X: '#2b1a24', R: '#5a3a46' });
     bitmap('orb', ['.PP.', 'PWWP', 'PWWP', '.PP.'], { P: '#b44bd6', W: '#f3c6ff' });
-    bitmap('spark', ['W'], { W: '#ffffff' });
   }
 }

@@ -20,11 +20,15 @@ body { font-family: 'Mini Square', monospace; color: #f4ecd8; -webkit-user-selec
 #actions button.small { width: 52px; height: 52px; font-size: 11px; }
 #touch button.on { background: #8b6f47; }
 @media (orientation: portrait) {
-  #shell:has(#touch:not([hidden])) { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  #shell:has(#touch:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  #dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 3px; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
+  #actions { gap: 8px; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
+  #actions button { width: 60px; height: 60px; }
+  #actions button.small { width: 44px; height: 44px; }
 }
 @media (orientation: landscape) {
   #shell:has(#touch:not([hidden])) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); }
-  #game { grid-column: 2; grid-row: 1; }
+  #shell:has(#touch:not([hidden])) #game { grid-column: 2; grid-row: 1; }
   #dpad { grid-row: 1; grid-column: 1; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); align-self: center; padding: 8px; }
   #actions { grid-row: 1; grid-column: 3; flex-direction: column-reverse; align-self: center; padding: 8px; gap: 8px; align-items: center; }
   #actions button { width: 58px; height: 58px; }

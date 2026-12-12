@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createState } from '../../src/game/rules.js';
-import { saveGame, loadGame, clearSave, hasSave, deserialize, SAVE_KEY } from '../../src/game/save.js';
+import { saveGame, loadGame, hasSave, deserialize, SAVE_KEY } from '../../src/game/save.js';
 
 function memoryStorage(initial = {}) {
   const data = { ...initial };
@@ -24,13 +24,11 @@ describe('save and continue', () => {
     expect(loadGame(store)).toEqual(mid());
   });
 
-  it('has no save until one is written, and clearing removes it', () => {
+  it('has no save until one is written', () => {
     const store = memoryStorage();
     expect(hasSave(store)).toBe(false);
     saveGame(createState(), store);
     expect(hasSave(store)).toBe(true);
-    clearSave(store);
-    expect(hasSave(store)).toBe(false);
   });
 
   it('rejects broken or foreign data instead of loading it', () => {

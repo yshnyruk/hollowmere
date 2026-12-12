@@ -34,13 +34,12 @@ async function start() {
     scene: [Boot, Title, World, UI, Ending, Credits],
   });
   game.events.on(Phaser.Core.Events.POST_STEP, () => controls.endFrame());
-  // Read-only handle for the automated browser checks.
+  // Handle for the automated browser checks: they read state through it, and the touch check places the hero beside a villager.
   window.__hollowmere = {
     game,
     state: () => session.state,
     scenes: () => game.scene.getScenes(true).map((s) => s.scene.key),
     world: () => session.world?.snapshot() ?? null,
-    modal: () => session.modal,
     ui: () => ({ modal: session.modal, type: session.ui?.modalState?.type ?? null }),
   };
 }

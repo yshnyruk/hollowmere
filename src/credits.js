@@ -1,6 +1,6 @@
 // Single source for the credits screen. CREDITS.md lists the same entries and
-// scripts/check-credits.mjs fails the build when they drift or a shipped
-// audio file is not credited.
+// scripts/check-credits.mjs (run by npm test and npm run check:credits) fails
+// when a shipped music file or a key credit (Kenney, RandomMind, CC0) is missing.
 export const CREDITS = [
   { heading: 'Art', lines: [
     'Tiny Town and Tiny Dungeon by Kenney (kenney.nl) - CC0',

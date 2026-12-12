@@ -2,7 +2,7 @@
 // (2 hp = 1 heart), so a hit of 1 costs half a heart.
 
 export const MAX_LEVEL = 5;
-// Total experience needed to reach level n+1 (index n). Level 1 starts at 0.
+// Total experience needed to reach level n, indexed by n (entries 0 and 1 are unused: level 1 starts at 0).
 export const XP_FOR_LEVEL = [0, 0, 25, 65, 120, 200];
 export const POTION_HEAL = 6;
 export const POTION_PRICE = 10;
@@ -12,6 +12,8 @@ export const SWORD_UPGRADE_BONUS = 2;
 
 export const ENEMIES = {
   slime: { hp: 4, touch: 1, xp: 5, gold: [1, 3], speed: 22 },
+  rat: { hp: 3, touch: 1, xp: 5, gold: [1, 3], speed: 52 },
+  ghost: { hp: 5, touch: 2, xp: 8, gold: [2, 5], speed: 30 },
   bat: { hp: 3, touch: 1, xp: 6, gold: [1, 4], speed: 48 },
   spider: { hp: 8, touch: 2, xp: 10, gold: [2, 6], speed: 34 },
   warlock: { hp: 50, touch: 2, xp: 60, gold: [50, 50], speed: 28 },
@@ -64,7 +66,6 @@ export function createState() {
     map: 'village',
     x: null,
     y: null,
-    muted: false,
   };
 }
 
@@ -100,11 +101,6 @@ export function gainXp(state, amount) {
   const gained = state.level - before;
   if (gained > 0) state.hp = maxHp(state.level);
   return gained;
-}
-
-export function xpToNext(state) {
-  if (state.level >= MAX_LEVEL) return 0;
-  return XP_FOR_LEVEL[state.level + 1] - state.xp;
 }
 
 export function usePotion(state) {

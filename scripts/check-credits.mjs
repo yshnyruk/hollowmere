@@ -1,6 +1,6 @@
-// Fails when a shipped audio file or the credits screen and CREDITS.md
-// disagree: every music file must be credited, and every credits-screen line
-// must appear in CREDITS.md.
+// Fails when a shipped music file is not credited on the credits screen and in
+// CREDITS.md, or either lacks the key credits (Kenney, RandomMind, CC0,
+// opengameart.org).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

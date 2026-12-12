@@ -36,10 +36,6 @@ export function loadGame(storage = defaultStorage()) {
   try { return deserialize(storage?.getItem(SAVE_KEY)); } catch { return null; }
 }
 
-export function clearSave(storage = defaultStorage()) {
-  try { storage?.removeItem(SAVE_KEY); } catch { /* storage unavailable */ }
-}
-
 export function hasSave(storage = defaultStorage()) {
   return loadGame(storage) !== null;
 }

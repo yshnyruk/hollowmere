@@ -84,7 +84,6 @@ export class Title extends Phaser.Scene {
     this.cameras.main.fadeOut(250);
     this.time.delayedCall(260, () => {
       this.scene.start('World', { spawn: 'start', resume });
-      this.scene.launch('UI');
     });
   }
 
