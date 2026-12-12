@@ -179,9 +179,8 @@ async function full(url) {
       continue;
     }
     if (w.map === 'woods') {
-      if (q.hammer === 'active' && !st.hasHammer && w.pickups.some((p) => p.kind === 'hammer')) {
+      if (q.hammer === 'active' && !st.hasHammer && st.level >= 3 && w.pickups.some((p) => p.kind === 'hammer')) {
         const p = w.pickups.find((x) => x.kind === 'hammer');
-        const r = await bot.fight(['spider', 'slime', 'bat'].filter(() => false)); void r;
         await fightToward(bot, p.x, p.y);
         note('found the hammer');
         await snapOnce('full-woods');
