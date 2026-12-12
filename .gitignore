@@ -1,0 +1,5 @@
+node_modules
+dist
+.infinitary-artifacts
+*.log
+.DS_Store

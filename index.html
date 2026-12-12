@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Hollowmere: a short top-down pixel-art medieval RPG that runs in your browser." />
+  <title>Hollowmere</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="shell">
+    <div id="game"></div>
+    <div id="topbar">
+      <button id="btn-pause" type="button" aria-label="Pause">II</button>
+      <button id="btn-mute" type="button" aria-label="Mute sound" aria-pressed="false">Sound on</button>
+    </div>
+    <div id="touch" hidden>
+      <div id="dpad" aria-label="Move">
+        <button data-hold="up" type="button" aria-label="Up">&#9650;</button>
+        <button data-hold="left" type="button" aria-label="Left">&#9664;</button>
+        <button data-hold="right" type="button" aria-label="Right">&#9654;</button>
+        <button data-hold="down" type="button" aria-label="Down">&#9660;</button>
+      </div>
+      <div id="actions">
+        <button data-press="potion" type="button" class="small" aria-label="Drink potion">Potion</button>
+        <button data-press="talk" type="button" aria-label="Talk">E</button>
+        <button data-press="attack" type="button" aria-label="Attack">Hit</button>
+      </div>
+    </div>
+  </div>
+  <noscript>Hollowmere needs JavaScript to run.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
